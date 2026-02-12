@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Valentine Slide</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#ffe0ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:92%;
+    max-width:380px;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#ff4d6d;
+    margin:14px 0 6px 0;
+    font-size:22px;
+}
+
+.slider img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.caption{
+    padding:12px 16px;
+    text-align:center;
+    font-size:15px;
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    padding:0 16px 12px 16px;
+}
+
+button{
+    border:none;
+    padding:10px 16px;
+    border-radius:10px;
+    background:#ff4d6d;
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.music-btn{
+    display:block;
+    width:calc(100% - 32px);
+    margin:0 auto 14px auto;
+    background:#ff7a96;
+}
+
+audio{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Happy Valentine 💕</h1>
+
+    <div class="slider">
+        <img id="slideImage" src="foto1.jpg" alt="slide">
+    </div>
+
+    <div class="caption" id="slideText">
+        Terima kasih sudah hadir dan membuat hariku lebih berwarna.
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">◀ Prev</button>
+        <button onclick="nextSlide()">Next ▶</button>
+    </div>
+
+    <!-- tombol mulai musik -->
+    <button class="music-btn" onclick="startMusic()">▶ Mulai lagu</button>
+
+    <!-- audio -->
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+const photos = [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+    "foto4.jpg"
+];
+
+const texts = [
+    "happy valentinee dayy cintaaaakuuuuu, selamatt harii kasihh sayanggg, 
+     semogaa kitaa bisaa samaa smaaa terusss dannn menjadii pribadii yangg lebihh baikkk serta bertumbuhhh cintakuu, 
+     saa sayangg kok sekalii Cintakuuu, 
+     sa bangga bangett punyaa ko sayang.",
+    "halo sayanggkuuu ini valentine kita yang ke 3 cayanggg semogaa ko sukaa yaa cayanggg.",
+    "makasihh sayangggkuu udahh jadii pacarr terbaikk untukk sa cintakuuu,
+     saa sangatt bersyukurrrr punyaa koo Cayangggkuu loveee youuu cintakuuuuu.",
+    "Happy Valentine, semoga semua mimpi menjadi dokter segera tercapai agar kitaa bisa sukses bersama-sama
+     loveee youuu cintakuuuuu."
+];
+
+let index = 0;
+
+function showSlide(){
+    document.getElementById("slideImage").src = photos[index];
+    document.getElementById("slideText").innerText = texts[index];
+}
+
+function nextSlide(){
+    index++;
+    if(index >= photos.length){
+        index = 0;
+    }
+    showSlide();
+}
+
+function prevSlide(){
+    index--;
+    if(index < 0){
+        index = photos.length - 1;
+    }
+    showSlide();
+}
+
+/* auto slide setiap 4 detik */
+setInterval(nextSlide, 4000);
+
+/* mulai musik (wajib tap untuk iOS) */
+function startMusic(){
+    const music = document.getElementById("bgMusic");
+    music.play();
+}
+</script>
+
+</body>
+</html>
